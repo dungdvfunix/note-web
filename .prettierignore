@@ -1,0 +1,7 @@
+dist
+.next
+.wrangler
+node_modules
+package-lock.json
+worker-configuration.d.ts
+next-env.d.ts

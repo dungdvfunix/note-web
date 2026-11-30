@@ -1,4 +1,3 @@
-
 export const btnPrimary =
 	"rounded-lg bg-ink px-4 py-2 text-sm font-medium text-white transition hover:bg-stone-800 active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-stone-200 disabled:text-stone-400";
 

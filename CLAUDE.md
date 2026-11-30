@@ -2,14 +2,23 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Rules
+
+-Always respond in Vietnamese
+-Not need add comment to explain code, because code is self-document
+-Make code cleaner and better as possible
+-Use best practice to write code
+
 ## Commands
 
 - `npm run dev` — Vite dev server; Worker runs in workerd via `@cloudflare/vite-plugin`.
 - `npm run build` — builds SPA (`dist/client`) and Worker.
 - `npm run typecheck` — regenerates `worker-configuration.d.ts` (`wrangler types`), then type-checks app (`tsconfig.app.json`) and Worker (`tsconfig.worker.json`) separately.
 - `npm run deploy` — build + `wrangler deploy`.
+- `npm run lint` / `npm run lint:fix` — ESLint (flat config `eslint.config.js`: typescript-eslint, react-hooks, react-refresh, eslint-config-prettier).
+- `npm run format` / `npm run format:check` — Prettier (tabs, printWidth 120, `prettier-plugin-tailwindcss` sorts classes).
 
-No test runner or linter is configured. Use `npm run typecheck` to verify changes.
+No test runner. Verify changes with `npm run typecheck && npm run lint && npm run format:check`.
 
 ## Architecture
 

@@ -1,0 +1,7 @@
+{
+  "useTabs": true,
+  "printWidth": 120,
+  "plugins": ["prettier-plugin-tailwindcss"],
+  "tailwindStylesheet": "./src/index.css",
+  "overrides": [{ "files": ["*.json", "*.jsonc"], "options": { "useTabs": false, "tabWidth": 2 } }]
+}

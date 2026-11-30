@@ -18,7 +18,6 @@ export const ACCEPT = "image/*,video/*,audio/*,.pdf,.txt,.md,.csv,.json,.zip,.do
 const UPLOAD_CONCURRENCY = 3;
 const BASE = "/api/notes";
 
-
 let unauthorizedHandler = () => {};
 export const onUnauthorized = (fn: () => void) => void (unauthorizedHandler = fn);
 
@@ -37,7 +36,6 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
 	return (res.status === 204 ? undefined : await res.json()) as T;
 }
 
-
 export const listNotes = (cursor?: number | null, limit = 20) => {
 	const params = new URLSearchParams({ limit: String(limit) });
 	if (cursor) params.set("cursor", String(cursor));
@@ -50,7 +48,6 @@ export const updateNote = (id: number, content: string) =>
 	call<Note>(`/${id}`, { method: "PUT", body: JSON.stringify({ content }) });
 
 export const deleteNote = (id: number) => call<void>(`/${id}`, { method: "DELETE" });
-
 
 export const deleteAttachment = (noteId: number, id: string) =>
 	call<void>(`/${noteId}/attachments/${id}`, { method: "DELETE" });
