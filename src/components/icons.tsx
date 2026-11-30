@@ -19,6 +19,13 @@ export const PenIcon = (p: SVGProps<SVGSVGElement>) => (
 	</svg>
 );
 
+export const SearchIcon = (p: SVGProps<SVGSVGElement>) => (
+	<svg {...base} {...p}>
+		<circle cx="11" cy="11" r="7" />
+		<path d="m21 21-4.3-4.3" />
+	</svg>
+);
+
 export const TrashIcon = (p: SVGProps<SVGSVGElement>) => (
 	<svg {...base} {...p}>
 		<path d="M3 6h18" />

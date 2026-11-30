@@ -11,6 +11,7 @@ export type Attachment = {
 
 export type Note = { id: number; content: string; created_at: string; attachments: Attachment[] };
 export type NotesPage = { data: Note[]; nextCursor: number | null };
+export type SearchResult = Note & { score: number };
 
 export const MAX_FILE_BYTES = 25 * 1024 * 1024;
 export const MAX_FILES_PER_NOTE = 10;
@@ -41,6 +42,11 @@ export const listNotes = (cursor?: number | null, limit = 20) => {
 	if (cursor) params.set("cursor", String(cursor));
 	return call<NotesPage>(`?${params}`);
 };
+
+export const searchNotes = (q: string, signal?: AbortSignal, limit = 20) =>
+	call<{ data: SearchResult[] }>(`/search?${new URLSearchParams({ q, limit: String(limit) })}`, { signal }).then(
+		(r) => r.data,
+	);
 
 export const createNote = (content: string) => call<Note>("", { method: "POST", body: JSON.stringify({ content }) });
 

@@ -1,8 +1,13 @@
+import { useCallback, useState } from "react";
+import type { Note } from "./api";
 import { useSession } from "./auth";
 import { AuthForm } from "./components/AuthForm";
 import { NewNoteForm } from "./components/NewNoteForm";
 import { NotesList } from "./components/NotesList";
+import { SearchBar } from "./components/SearchBar";
+import { SearchResults } from "./components/SearchResults";
 import { TopBar } from "./components/TopBar";
+import { useNoteSearch } from "./hooks/useNoteSearch";
 import { useNotes } from "./hooks/useNotes";
 
 export function App() {
@@ -23,6 +28,24 @@ export function App() {
 
 function NotesPage({ name, email }: { name: string; email: string }) {
 	const notes = useNotes();
+	const [query, setQuery] = useState("");
+	const { active: searching, update: updateResult, remove: removeResult, ...search } = useNoteSearch(query);
+	const { update: updateNote, remove: removeNote } = notes;
+
+	const update = useCallback(
+		(id: number, patch: (note: Note) => Note) => {
+			updateNote(id, patch);
+			updateResult(id, patch);
+		},
+		[updateNote, updateResult],
+	);
+	const remove = useCallback(
+		(id: number) => {
+			removeNote(id);
+			removeResult(id);
+		},
+		[removeNote, removeResult],
+	);
 
 	return (
 		<div className="min-h-screen">
@@ -34,20 +57,35 @@ function NotesPage({ name, email }: { name: string; email: string }) {
 					<NewNoteForm onCreated={notes.add} />
 				</section>
 
-				{notes.error && (
-					<div
-						role="alert"
-						className="flex items-center justify-between gap-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
-					>
-						<span>{notes.error}</span>
-						<button onClick={notes.reload} className="font-medium underline-offset-2 hover:underline">
-							Retry
-						</button>
-					</div>
-				)}
-
-				<NotesList {...notes} />
+				<div className="flex flex-col gap-4">
+					<SearchBar value={query} onChange={setQuery} />
+					{searching ? (
+						<SearchResults {...search} onChange={update} onDeleted={remove} />
+					) : (
+						<NotesListSection notes={notes} />
+					)}
+				</div>
 			</main>
 		</div>
+	);
+}
+
+function NotesListSection({ notes }: { notes: ReturnType<typeof useNotes> }) {
+	return (
+		<>
+			{notes.error && (
+				<div
+					role="alert"
+					className="flex items-center justify-between gap-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+				>
+					<span>{notes.error}</span>
+					<button onClick={notes.reload} className="font-medium underline-offset-2 hover:underline">
+						Retry
+					</button>
+				</div>
+			)}
+
+			<NotesList {...notes} />
+		</>
 	);
 }

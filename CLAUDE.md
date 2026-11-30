@@ -35,6 +35,7 @@ Backend lives in sibling repo `../notes-api` (separate Worker). API contract cha
 - **401 handling**: `api.ts` exposes `onUnauthorized`; `auth.ts` registers a handler that notifies better-auth's `$sessionSignal`, which refetches session and drops user to `AuthForm`. Keep this decoupling (api.ts must not import auth.ts — that would be circular).
 - **API client** (`src/api.ts`): all note calls go through `call()` against `/api/notes`. Notes list uses cursor pagination (`{ data, nextCursor }`); `useNotes` hook owns list state with local optimistic `add/update/remove`.
 - **Attachments**: 3-step direct upload — `POST /:noteId/attachments/presign` → XHR `PUT` file to returned presigned `uploadUrl` (R2/storage, for progress events) → `POST /:noteId/attachments` to confirm. `uploadAttachments` runs a 3-worker concurrency pool. Client-side limits (`MAX_FILE_BYTES`, `MAX_FILES_PER_NOTE`, blocked svg/html/js types) in `checkFile`/`partitionFiles` — server should enforce too.
+- **Semantic search**: `SearchBar` above the list; non-empty query swaps `NotesList` for `SearchResults`. `useNoteSearch` debounces 300 ms, aborts stale requests via `AbortController`, calls `GET /api/notes/search?q=&limit=` (`searchNotes` in `api.ts`, results carry `score`). `App.tsx` fans edits/deletes from either view into both `useNotes` and search state. Esc / clear button exits search.
 - **PDF viewer**: `pdfjs-dist` with worker loaded via Vite `?url` import in `hooks/usePdfDocument.ts`.
 
 ### Styling
