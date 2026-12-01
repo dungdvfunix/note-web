@@ -78,7 +78,7 @@ export function PendingFiles({
 						<button
 							type="button"
 							onClick={() => onRemove(p.key)}
-							className="absolute right-1 top-1 inline-flex size-5 items-center justify-center rounded text-stone-400 hover:bg-stone-100 hover:text-ink"
+							className="absolute top-1 right-1 inline-flex size-5 items-center justify-center rounded text-stone-400 hover:bg-stone-100 hover:text-ink"
 							aria-label={`Remove ${p.file.name}`}
 						>
 							<XIcon width={12} height={12} />
@@ -102,6 +102,7 @@ function Thumb({ file }: { file: File }) {
 	useEffect(() => {
 		if (!isImage) return;
 		const u = URL.createObjectURL(file);
+		// eslint-disable-next-line react-hooks/set-state-in-effect
 		setUrl(u);
 		return () => URL.revokeObjectURL(u);
 	}, [file, isImage]);

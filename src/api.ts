@@ -11,13 +11,13 @@ export type Attachment = {
 
 export type Note = { id: number; content: string; created_at: string; attachments: Attachment[] };
 export type NotesPage = { data: Note[]; nextCursor: number | null };
+export type SearchResult = Note & { score: number };
 
 export const MAX_FILE_BYTES = 25 * 1024 * 1024;
 export const MAX_FILES_PER_NOTE = 10;
 export const ACCEPT = "image/*,video/*,audio/*,.pdf,.txt,.md,.csv,.json,.zip,.doc,.docx,.xls,.xlsx,.ppt,.pptx";
 const UPLOAD_CONCURRENCY = 3;
 const BASE = "/api/notes";
-
 
 let unauthorizedHandler = () => {};
 export const onUnauthorized = (fn: () => void) => void (unauthorizedHandler = fn);
@@ -28,8 +28,8 @@ function toError(status: number, body: unknown): Error {
 	return new Error(message ?? `Request failed (${status})`);
 }
 
-async function call<T>(path: string, init?: RequestInit): Promise<T> {
-	const res = await fetch(`${BASE}${path}`, {
+export async function request<T>(url: string, init?: RequestInit): Promise<T> {
+	const res = await fetch(url, {
 		...init,
 		headers: { "Content-Type": "application/json", ...init?.headers },
 	});
@@ -37,6 +37,7 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
 	return (res.status === 204 ? undefined : await res.json()) as T;
 }
 
+const call = <T>(path: string, init?: RequestInit) => request<T>(`${BASE}${path}`, init);
 
 export const listNotes = (cursor?: number | null, limit = 20) => {
 	const params = new URLSearchParams({ limit: String(limit) });
@@ -44,13 +45,17 @@ export const listNotes = (cursor?: number | null, limit = 20) => {
 	return call<NotesPage>(`?${params}`);
 };
 
+export const searchNotes = (q: string, signal?: AbortSignal, limit = 20) =>
+	call<{ data: SearchResult[] }>(`/search?${new URLSearchParams({ q, limit: String(limit) })}`, { signal }).then(
+		(r) => r.data,
+	);
+
 export const createNote = (content: string) => call<Note>("", { method: "POST", body: JSON.stringify({ content }) });
 
 export const updateNote = (id: number, content: string) =>
 	call<Note>(`/${id}`, { method: "PUT", body: JSON.stringify({ content }) });
 
 export const deleteNote = (id: number) => call<void>(`/${id}`, { method: "DELETE" });
-
 
 export const deleteAttachment = (noteId: number, id: string) =>
 	call<void>(`/${noteId}/attachments/${id}`, { method: "DELETE" });

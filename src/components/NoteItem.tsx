@@ -104,12 +104,12 @@ export const NoteItem = memo(function NoteItem({ note, onChange, onDeleted }: Pr
 					onKeyDown={onKeyDown}
 					aria-label="Edit note"
 					autoFocus
-					className="field-sizing-content block max-h-96 min-h-24 w-full resize-none bg-transparent text-[15px] leading-relaxed outline-none"
+					className="block field-sizing-content max-h-96 min-h-24 w-full resize-none bg-transparent text-[15px] leading-relaxed outline-none"
 				/>
 			) : (
 				<p
 					onDoubleClick={() => setEditing(true)}
-					className="whitespace-pre-wrap break-words text-[15px] leading-relaxed text-stone-800"
+					className="text-[15px] leading-relaxed break-words whitespace-pre-wrap text-stone-800"
 				>
 					{note.content}
 				</p>

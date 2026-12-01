@@ -131,7 +131,7 @@ export default function PdfViewer({ url, filename, onClose }: Props) {
 				</div>
 
 				{numPages > 0 && (
-					<p className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-ink/80 px-3 py-1 text-xs tabular-nums text-white sm:hidden">
+					<p className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-ink/80 px-3 py-1 text-xs text-white tabular-nums sm:hidden">
 						{current} / {numPages}
 					</p>
 				)}

@@ -95,7 +95,7 @@ export function NewNoteForm({ onCreated }: { onCreated: (note: Note) => void }) 
 				placeholder="Write a note…"
 				aria-label="New note"
 				rows={3}
-				className="field-sizing-content block max-h-80 min-h-20 w-full resize-none bg-transparent px-3 pt-2 text-[15px] leading-relaxed outline-none placeholder:text-stone-400"
+				className="block field-sizing-content max-h-80 min-h-20 w-full resize-none bg-transparent px-3 pt-2 text-[15px] leading-relaxed outline-none placeholder:text-stone-400"
 			/>
 
 			<PendingFiles
@@ -104,7 +104,7 @@ export function NewNoteForm({ onCreated }: { onCreated: (note: Note) => void }) 
 				onRemove={(key) => setFiles((prev) => prev.filter((f) => f.key !== key))}
 			/>
 
-			<div className="flex items-center justify-between gap-3 px-1 pb-1 pt-2">
+			<div className="flex items-center justify-between gap-3 px-1 pt-2 pb-1">
 				<div className="flex min-w-0 items-center gap-2">
 					<AttachButton
 						onFiles={addFiles}

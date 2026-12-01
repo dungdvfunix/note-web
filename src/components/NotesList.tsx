@@ -9,9 +9,9 @@ export function NotesList({ notes, error, hasMore, loadingMore, loadMore, update
 	return (
 		<section>
 			<div className="mb-4 flex items-baseline justify-between">
-				<h2 className="text-sm font-semibold uppercase tracking-wider text-stone-500">Your notes</h2>
+				<h2 className="text-sm font-semibold tracking-wider text-stone-500 uppercase">Your notes</h2>
 				{!!notes?.length && (
-					<span className="text-xs tabular-nums text-stone-400">
+					<span className="text-xs text-stone-400 tabular-nums">
 						{notes.length}
 						{hasMore && "+"} total
 					</span>

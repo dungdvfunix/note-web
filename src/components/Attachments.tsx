@@ -56,7 +56,7 @@ function RemoveButton({ a, remove, overlay }: { a: Attachment; overlay?: boolean
 			aria-label={`Remove ${a.filename}`}
 			className={
 				overlay
-					? `absolute right-1.5 top-1.5 inline-flex size-6 items-center justify-center rounded-full bg-white/90 text-stone-600 shadow-card ring-1 ring-stone-200 transition disabled:opacity-40 ${dangerHover}`
+					? `absolute top-1.5 right-1.5 inline-flex size-6 items-center justify-center rounded-full bg-white/90 text-stone-600 shadow-card ring-1 ring-stone-200 transition disabled:opacity-40 ${dangerHover}`
 					: `${iconBtnSm} ${dangerHover}`
 			}
 		>
