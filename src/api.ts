@@ -28,14 +28,16 @@ function toError(status: number, body: unknown): Error {
 	return new Error(message ?? `Request failed (${status})`);
 }
 
-async function call<T>(path: string, init?: RequestInit): Promise<T> {
-	const res = await fetch(`${BASE}${path}`, {
+export async function request<T>(url: string, init?: RequestInit): Promise<T> {
+	const res = await fetch(url, {
 		...init,
 		headers: { "Content-Type": "application/json", ...init?.headers },
 	});
 	if (!res.ok) throw toError(res.status, await res.json().catch(() => null));
 	return (res.status === 204 ? undefined : await res.json()) as T;
 }
+
+const call = <T>(path: string, init?: RequestInit) => request<T>(`${BASE}${path}`, init);
 
 export const listNotes = (cursor?: number | null, limit = 20) => {
 	const params = new URLSearchParams({ limit: String(limit) });

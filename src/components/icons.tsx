@@ -118,3 +118,23 @@ export const GoogleIcon = (p: SVGProps<SVGSVGElement>) => (
 		/>
 	</svg>
 );
+
+export const ChatIcon = (p: SVGProps<SVGSVGElement>) => (
+	<svg {...base} {...p}>
+		<path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12Z" />
+	</svg>
+);
+
+export const SendIcon = (p: SVGProps<SVGSVGElement>) => (
+	<svg {...base} {...p}>
+		<path d="m22 2-7 20-4-9-9-4Z" />
+		<path d="M22 2 11 13" />
+	</svg>
+);
+
+export const ArrowLeftIcon = (p: SVGProps<SVGSVGElement>) => (
+	<svg {...base} {...p}>
+		<path d="m12 19-7-7 7-7" />
+		<path d="M19 12H5" />
+	</svg>
+);

@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { Note } from "./api";
 import { useSession } from "./auth";
 import { AuthForm } from "./components/AuthForm";
@@ -6,7 +6,8 @@ import { NewNoteForm } from "./components/NewNoteForm";
 import { NotesList } from "./components/NotesList";
 import { SearchBar } from "./components/SearchBar";
 import { SearchResults } from "./components/SearchResults";
-import { TopBar } from "./components/TopBar";
+import { ChatPage } from "./components/chat/ChatPage";
+import { TopBar, type View } from "./components/TopBar";
 import { useNoteSearch } from "./hooks/useNoteSearch";
 import { useNotes } from "./hooks/useNotes";
 
@@ -23,10 +24,37 @@ export function App() {
 		);
 
 	const { user } = session;
-	return <NotesPage key={user.id} name={user.name || user.email} email={user.email} />;
+	return <Home key={user.id} userId={user.id} name={user.name || user.email} email={user.email} />;
 }
 
-function NotesPage({ name, email }: { name: string; email: string }) {
+const viewFromHash = (): View => (location.hash === "#chat" ? "chat" : "notes");
+
+function Home({ userId, name, email }: { userId: string; name: string; email: string }) {
+	const [view, setView] = useState(viewFromHash);
+
+	useEffect(() => {
+		const sync = () => setView(viewFromHash());
+		addEventListener("hashchange", sync);
+		return () => removeEventListener("hashchange", sync);
+	}, []);
+
+	const navigate = (next: View) => {
+		location.hash = next === "chat" ? "chat" : "";
+		setView(next);
+	};
+
+	return (
+		<div className="min-h-screen">
+			<TopBar name={name} email={email} view={view} onNavigate={navigate} />
+			<div hidden={view !== "notes"}>
+				<NotesPage name={name} />
+			</div>
+			{view === "chat" && <ChatPage me={userId} />}
+		</div>
+	);
+}
+
+function NotesPage({ name }: { name: string }) {
 	const notes = useNotes();
 	const [query, setQuery] = useState("");
 	const { active: searching, update: updateResult, remove: removeResult, ...search } = useNoteSearch(query);
@@ -48,25 +76,22 @@ function NotesPage({ name, email }: { name: string; email: string }) {
 	);
 
 	return (
-		<div className="min-h-screen">
-			<TopBar name={name} email={email} />
-			<main className="mx-auto flex max-w-5xl flex-col gap-10 px-4 py-10 sm:px-6 sm:py-14">
-				<section className="mx-auto w-full max-w-2xl">
-					<h1 className="mb-1 text-2xl font-semibold tracking-tight">Hi, {name.split(" ")[0]}</h1>
-					<p className="mb-5 text-sm text-stone-500">What's on your mind today?</p>
-					<NewNoteForm onCreated={notes.add} />
-				</section>
+		<main className="mx-auto flex max-w-5xl flex-col gap-10 px-4 py-10 sm:px-6 sm:py-14">
+			<section className="mx-auto w-full max-w-2xl">
+				<h1 className="mb-1 text-2xl font-semibold tracking-tight">Hi, {name.split(" ")[0]}</h1>
+				<p className="mb-5 text-sm text-stone-500">What's on your mind today?</p>
+				<NewNoteForm onCreated={notes.add} />
+			</section>
 
-				<div className="flex flex-col gap-4">
-					<SearchBar value={query} onChange={setQuery} />
-					{searching ? (
-						<SearchResults {...search} onChange={update} onDeleted={remove} />
-					) : (
-						<NotesListSection notes={notes} />
-					)}
-				</div>
-			</main>
-		</div>
+			<div className="flex flex-col gap-4">
+				<SearchBar value={query} onChange={setQuery} />
+				{searching ? (
+					<SearchResults {...search} onChange={update} onDeleted={remove} />
+				) : (
+					<NotesListSection notes={notes} />
+				)}
+			</div>
+		</main>
 	);
 }
 
